@@ -16,13 +16,19 @@ include 'includes/footer.php';
                 return $data;
             }
             $fullname = $email = $phone = $member_type = "";
-            if($_SERVER["REQUEST_METHOD"] == "POST") {
+            if($_SERVER["REQUEST_METHOD"] == "POST") { 
                 $fullname = test_input($_POST["fullname"]);
+                $age = test_input($_POST["age"]);
+                $weight = test_input($_POST["weight"]);
+                $height = test_input($_POST["height"]);
                 $email    = test_input($_POST["email"]);
                 $phone    = test_input($_POST["phone"]);
                 $_POST["member_type"] ?? "";
                 echo "ข้อมูลจากฟอร์ม<br>";
                 echo "fullname : $fullname <br>";
+                echo "age : $age <br>";
+                echo "weight : $weight <br>";
+                echo "height : $height <br>";
                 echo "email : $email <br>";
                 echo "phone : $phone <br>";
                 echo "member_type : $member_type";
@@ -32,6 +38,12 @@ include 'includes/footer.php';
         <form action="index.php" method="post">
             <label for="email" >ชื่อ</label>
             <input type="text" name="fullname" id="fullname" placeholder="กรอกชื่อสกุล"><br>
+            <label for="email" >อายุ</label>
+            <input type="text" name="age" id="age" placeholder="กรอกอายุ"><br>
+            <label for="email" >น้ำหนัก</label>
+            <input type="text" name="weight" id="weight" placeholder="กรอกน้ำหนัก"><br>
+            <label for="email" >ส่วนสูง</label>
+            <input type="text" name="height" id="height" placeholder="กรอกส่วนสูง"><br>
             <label for="email" >อีเมลล์</label>
             <input type="text" name="email" id="email" placeholder="กรอกเมล" ><br>
             <label for="phone" >โทรศัพท์</label>
